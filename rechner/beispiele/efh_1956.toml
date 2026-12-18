@@ -1,0 +1,70 @@
+# Beispiel 1: Unsaniertes freistehendes Einfamilienhaus von 1956
+# (angelehnt an das dsb-Beispielhaus), Gas-Niedertemperaturkessel von 1998.
+# Komplettsanierung in Schritten, Reihenfolge automatisch optimiert.
+
+[haus]
+name = "EFH Baujahr 1956 (Beispiel)"
+baujahr = 1956
+wohnflaeche = 140
+geschosse = 2
+haustyp = "freistehend"        # freistehend | doppelhaus | reihenendhaus | reihenmittelhaus
+dachtyp = "unbeheizter_dachboden"  # unbeheizter_dachboden | ausgebaut | flachdach
+keller = "unbeheizt"           # unbeheizt | beheizt | keiner
+personen = 3
+selbstnutzer = true
+zu_versteuerndes_einkommen = 62000
+strom_haushalt_kwh = 3500
+vorlauf_ist = 70               # heute nötige Vorlauftemperatur am kältesten Tag
+
+[verbrauch]
+endenergie_kwh = 24000         # Gasverbrauch Heizung + Warmwasser (Mittel 3 Jahre)
+
+# Optional: echte Flächen aus Plänen/Aufmaß (sonst Schätzung aus Wohnfläche)
+[flaechen]
+aussenwand = 180
+oberste_geschossdecke = 88
+kellerdecke = 88
+fenster = 28
+
+[heizung]
+traeger = "gas"
+art = "niedertemperatur"       # brennwert | niedertemperatur | konstanttemperatur
+baujahr = 1998
+
+[fahrplan]
+startjahr = 2027
+isfp = true
+reihenfolge = "auto"           # auto | manuell
+budget_pro_jahr = 30000        # max. Eigenanteil pro Jahr (optional)
+betrachtungszeitraum = 25
+
+[[massnahme]]
+typ = "kellerdecke"
+daemmstaerke_cm = 12
+
+[[massnahme]]
+typ = "oberste_geschossdecke"
+daemmstaerke_cm = 24
+
+[[massnahme]]
+typ = "fassade"
+system = "wdvs"
+daemmstaerke_cm = 16
+lambda = 0.035
+ohnehin_kosten = 12000         # Putz/Anstrich wäre ohnehin fällig
+
+[[massnahme]]
+typ = "fenster"
+uw = 0.9
+
+[[massnahme]]
+typ = "waermepumpe"
+quelle = "luft"
+kaeltemittel_natuerlich = true
+heizkoerper_faktor = 1.2       # einige Heizkörper vergrößern
+
+[[massnahme]]
+typ = "pv"
+kwp = 9
+ausrichtung = "sued"
+speicher_kwh = 0

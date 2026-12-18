@@ -26,6 +26,8 @@
 14. [Entscheidungshilfe: Womit fange ich an?](#14-entscheidungshilfe-womit-fange-ich-an)
 15. [Glossar](#15-glossar)
 16. [Mythen und Fakten](#16-mythen-und-fakten)
+17. [Beispielrechnungen](#17-beispielrechnungen)
+18. [Sanierungsrechner: individuelle Fahrpläne erstellen](#18-sanierungsrechner-individuelle-fahrpläne-erstellen)
 
 ---
 
@@ -417,7 +419,7 @@ Mit PU (λ 0,024) reicht etwa **⅔** dieser Stärke. Das ist wichtig bei niedri
 
 ## 9. Durchgerechnetes Beispielhaus
 
-> Vereinfachte Modellrechnung [FW], orientiert am dsb-Beispielhaus (EFH Baujahr 1956, ungedämmt, alte Heizung) [dsb]. Sie zeigt Größenordnungen und ist keine Prognose.
+> Vereinfachte Modellrechnung [FW], orientiert am dsb-Beispielhaus (EFH Baujahr 1956, ungedämmt, alte Heizung) [dsb]. Sie zeigt Größenordnungen und ist keine Prognose. Die Prozentwerte sind pauschal angesetzt. Eine physikalisch gerechnete und auf den Verbrauch kalibrierte Variante desselben Hauses steht in [Kap. 17](#17-beispielrechnungen).
 
 **Ausgangslage:** 140 m² Wohnfläche, Gasheizung, Wärmebedarf 20.000 kWh/a [dsb-Beispielwert], Gas 11 ct/kWh, Strom 35 ct, WP-Tarif 26 ct.
 
@@ -754,7 +756,324 @@ IMMER ZUERST: Energieberatung + iSFP (Bonus, Reihenfolge, Planungssicherheit)
 
 ---
 
+---
+
+## 17. Beispielrechnungen
+
+> Alle Rechnungen in diesem Kapitel beziehen sich, wo nicht anders angegeben, auf das **Beispielhaus EFH 1956** aus dem Rechner ([Eingabe](rechner/beispiele/efh_1956.toml), [Bericht](rechner/berichte/efh_1956.md)):
+> 140 m² Wohnfläche, Außenwand 180 m² (U 1,4), oberste Geschossdecke 88 m² (U 1,0), Kellerdecke 88 m² (U 1,2), Fenster 28 m² (Uw 2,8), Gas-Niedertemperaturkessel von 1998, gemessener Verbrauch **24.000 kWh Gas/Jahr**, 3 Personen.
+> Klima: 70 kKh/a Heizgradstunden, Normaußentemperatur −12 °C. Preise: Gas 11 ct, Haushaltsstrom 35 ct, Wärmepumpenstrom 26 ct, Einspeisung 7,86 ct/kWh.
+> Die Zahlen wurden mit dem [Sanierungsrechner](#18-sanierungsrechner-individuelle-fahrpläne-erstellen) erzeugt bzw. nachgerechnet. Alle Rechnungen hier sind **[FW]**-Modellrechnungen, keine Prognosen.
+
+### 17.1 Wie dick dämmen? Abnehmender Grenznutzen
+
+Außenwand U = 1,4 W/(m²K), Dämmung WLG 035. Wärmeverlust pro m² Wand und Jahr = U × 70 kKh.
+
+| Dämmstärke | U-Wert | Verlust kWh/(m²·a) | Einsparung durch die letzten 4 cm |
+|---|---|---|---|
+| 0 cm | 1,40 | 98,0 | – |
+| 4 cm | 0,54 | 37,7 | 60,3 |
+| 8 cm | 0,33 | 23,3 | 14,4 |
+| 12 cm | 0,24 | 16,9 | 6,4 |
+| **16 cm** | **0,19** | **13,2** | **3,7** ← BEG-Anforderung ≤ 0,20 erfüllt |
+| 20 cm | 0,16 | 10,9 | 2,4 |
+| 24 cm | 0,13 | 9,2 | 1,6 |
+| 30 cm | 0,11 | 7,5 | 1,7 (für 6 cm) |
+
+**Erkenntnisse:**
+- Die **ersten 4 cm** sparen mehr als alle weiteren 26 cm zusammen. Deshalb ist bereits eine dünne Kerndämmung (Einblasdämmung) im zweischaligen Mauerwerk so wirksam.
+- **Wirtschaftlich optimale Dämmstärke:** Mehr Dämmstoff kostet beim WDVS grob 2–2,5 €/(m²·cm) ⚠, für 4 cm also ca. 8–10 €/m². Eingesparte Wärme ist bei Gas (11 ct, Nutzungsgrad 0,82) ca. 13,4 ct/kWh wert. Bei 40 Jahren Lebensdauer ergibt sich:
+  - 12 → 16 cm: 3,7 kWh × 40 J. × 0,134 € = **19,8 €/m²** Ersparnis gegenüber 8–10 € Mehrkosten → lohnt sich klar.
+  - 16 → 20 cm: 2,4 × 40 × 0,134 = **12,9 €/m²** → lohnt sich noch.
+  - 20 → 24 cm: 1,6 × 40 × 0,134 = **8,6 €/m²** → ungefähr Gleichstand.
+- → Das Optimum liegt bei einer Wand dieses Typs bei etwa **16–22 cm**. Mehr bringt wirtschaftlich kaum etwas, kann aber bei steigenden Energiepreisen sinnvoll sein. Praktische Grenzen sind Dachüberstand, Laibungen und Grenzabstand.
+
+### 17.2 Fenster: Verluste minus Sonnengewinne
+
+Pro m² Fensterfläche und Heizperiode: Verlust = Uw × 70 kKh. Solarer Gewinn = g × 0,7 (Rahmen) × 0,6 (Verschattung) × 250 kWh/m².
+
+| Fenster | Uw | g | Verlust | Gewinn | **Netto-Verlust kWh/(m²·a)** |
+|---|---|---|---|---|---|
+| Altes Isolierglas (1970er) | 2,8 | 0,75 | 196 | 79 | **117** |
+| 2-fach-Wärmeschutzglas | 1,3 | 0,60 | 91 | 63 | **28** |
+| 3-fach (Förderstandard) | 0,9 | 0,50 | 63 | 53 | **11** |
+| 3-fach Passivhausfenster | 0,7 | 0,50 | 49 | 53 | **−4** (Energiegewinn!) |
+
+**Erkenntnisse:**
+- Der Tausch von altem Isolierglas zu 3-fach spart rechnerisch ca. **106 kWh pro m² Fenster** Nutzwärme. Bei 28 m² sind das ca. 3.000 kWh Nutzwärme bzw. 3.600 kWh Gas (ungekalibriert). Kalibriert (Kap. 17.4) bleiben ca. **1.600 kWh Gas ≈ 175 €/a**.
+- Gemessen an Kosten von ca. 18.000 € ist der Fenstertausch rein energetisch die **unwirtschaftlichste** Hüllmaßnahme (≈ 31 ct je eingesparte kWh, Kap. 17.11). Er wird wegen **Komfort, Schallschutz, Einbruchschutz, Schimmelvermeidung** und als Teil der Fassadensanierung gemacht, nicht wegen der Amortisation.
+- Bei südorientierten Fenstern kann ein höherer g-Wert wichtiger sein als ein minimal besserer Uw-Wert. Dafür braucht es dann aber **sommerlichen Wärmeschutz** (Verschattung).
+
+### 17.3 Oberflächentemperatur und Schimmel
+
+Innere Oberflächentemperatur: **θsi = θi − Rsi · U · (θi − θe)** mit Rsi = 0,13 m²K/W, θi = 20 °C.
+
+| Bauteil | U | θsi bei −5 °C | θsi bei −12 °C | Bewertung |
+|---|---|---|---|---|
+| Altes Isolierglasfenster | 2,8 | 10,9 °C | 8,4 °C | **Kondensat** (Taupunkt bei 20 °C/50 % r. F. = 9,3 °C) |
+| 2-fach-Wärmeschutzglas | 1,3 | 15,8 °C | 14,6 °C | ok |
+| 3-fach | 0,9 | 17,1 °C | 16,3 °C | sehr gut, keine Kaltluftwalze |
+| Ungedämmte Wand | 1,4 | 15,4 °C | 14,2 °C | Fläche ok, **Ecken 3–5 K kälter** |
+| Gedämmte Wand | 0,2 | 19,4 °C | 19,2 °C | behaglich |
+
+**Schimmelkriterium** (DIN 4108-2): Die Oberfläche muss bei −5 °C außen mindestens **12,6 °C** haben (fRsi ≥ 0,7), sonst steigt die Oberflächenfeuchte über 80 %.
+
+**Folgerung:** Werden in einem ungedämmten Haus nur die Fenster getauscht, ist danach nicht mehr das Fenster, sondern die **Außenwandecke** (≈ 11–12 °C) die kälteste Stelle. Dort schlägt sich die Feuchte nieder. Das ist der physikalische Grund für die Regel „Fenster und Fassade zusammen planen, Lüftungskonzept erstellen“ (Kap. 4.5).
+
+### 17.4 Kellerdecke und der Prebound-Effekt
+
+Kellerdecke 88 m², U 1,2 → 12 cm WLG 035 → **U = 0,235**. Temperaturkorrektur Fx = 0,6 (unbeheizter Keller).
+
+| Rechenweg | Einsparung |
+|---|---|
+| Ungekalibriert: ΔU × A × Fx × Gt = 0,965 × 88 × 0,6 × 70 | 3.568 kWh Nutzwärme ≈ 4.351 kWh Gas (**18 %** des Verbrauchs) |
+| Kalibriert auf den echten Verbrauch (Rechner) | **1.328 kWh Gas (5,5 %)**, 146 €/a |
+| dsb-Richtwert | 5–10 % [dsb] |
+
+**Warum der Unterschied?** Unsanierte Häuser verbrauchen meist **deutlich weniger**, als sie nach Norm „bräuchten“. Räume werden nur teilweise beheizt, Temperaturen abgesenkt, Türen geschlossen gehalten. Dieser **Prebound-Effekt** liegt hier bei Faktor 0,49. Wer Einsparungen ungekalibriert aus dem Normbedarf rechnet, verspricht dem Eigentümer das **Doppelte bis Dreifache** der realen Ersparnis.
+
+### 17.5 Kalibrierung Bedarf → Verbrauch
+
+| Größe | Wert |
+|---|---|
+| Rohbedarf Heizwärme (Normrechnung) | 35.700 kWh = 255 kWh/(m²a) |
+| Gemessen: 24.000 kWh Gas × 0,82 Nutzungsgrad − 2.250 kWh Warmwasser | 17.430 kWh |
+| Kalibrierfaktor k | 17.430 / 35.700 = **0,49** |
+
+Mit fortschreitender Sanierung verschwindet der Prebound-Effekt: Gut gedämmte Häuser verbrauchen etwa das, was berechnet wird. Der Rechner verwendet daher **Verbrauch ∝ Bedarf^β** mit β = 1 + ln k / ln(q_ist / 40) = **0,61**. Der Faktor steigt mit sinkendem Bedarf:
+
+| Rohbedarf kWh/(m²a) | 255 (heute) | 150 | 100 | 60 | ≤ 40 |
+|---|---|---|---|---|---|
+| Faktor | 0,49 | 0,60 | 0,70 | 0,85 | 1,00 |
+
+### 17.6 Heizlast, Vorlauftemperatur und JAZ
+
+**Heizlast heute:** (H_T + H_V) × 32 K = 586 W/K × 32 K = 18,8 kW nach Normrechnung. Mit dem Kalibrierfaktor 0,49 ergibt sich **9,2 kW**.
+Plausibilitätscheck über den Verbrauch: 17.430 kWh Heizwärme / 9,2 kW = **1.900 Vollbenutzungsstunden**. Das liegt im typischen Bereich von 1.800–2.200 h (Kap. 8.2).
+
+**Vorlauftemperatur nach Heizkörpergleichung** (heute 70 °C bei 15 K Spreizung, WP-Spreizung 7 K):
+
+```
+Übertemperatur heute: 70 − 7,5 − 20 = 42,5 K
+Übertemperatur neu:   42,5 × (Heizlast_neu / (Heizlast_heute × Heizkörperfaktor))^(1/1,3)
+Vorlauf neu:          20 + Übertemperatur neu + 3,5
+```
+
+| Heizlast | Heizkörper wie heute | Heizkörper +20 % | JAZ (Luft-WP) |
+|---|---|---|---|
+| 9,2 kW (heute) | 66 °C | 60 °C | 2,3 / 2,7 |
+| 8,4 kW (nach Fenstern) | 63 °C | 58 °C | 2,5 / 2,8 |
+| 6,1 kW (+ Fassade) | 55 °C | 50 °C | 3,1 / 3,3 |
+| 4,8 kW (+ Dach + Keller) | 49 °C | 46 °C | 3,4 / 3,6 |
+
+Mit hydraulischem Abgleich jeweils noch ca. 3 K weniger. **Erkenntnis:** Fassadendämmung oder größere Heizkörper machen aus einer mäßigen (JAZ 2,3) eine gute Wärmepumpe (JAZ > 3,3). Schon **+20 % Heizfläche** in den kritischen Räumen bringen ca. 5–6 K weniger Vorlauf.
+
+### 17.7 Wärmepumpe: Ersparnis hängt am Gaspreis
+
+Wärmepumpe allein (ohne Hüllmaßnahmen, mit +20 % Heizflächen): Gas 24.000 kWh → Strom 7.188 kWh (Heizung + Warmwasser).
+
+| Gaspreis | Ersparnis Jahr 1 | Dynamische Amortisation (Eigenanteil 19.520 €) |
+|---|---|---|
+| 9 ct | 471 € | 21 J. |
+| **11 ct** | **951 €** | **15 J.** |
+| 13 ct | 1.431 € | 12 J. |
+| 15 ct | 1.911 € | 9 J. |
+
+Die Ersparnis enthält auch die wegfallende Gas-Grundgebühr und die Schornsteinfegerkosten, abzüglich der Kosten für den WP-Zähler und die Wartung.
+
+**CO₂-Preis als Treiber** ⚠: Erdgas verursacht direkt ca. 0,2 kg CO₂/kWh. Jede **50 €/t CO₂-Preis** verteuern Gas um ca. **1 ct/kWh netto** (≈ 1,2 ct brutto). Mit dem europäischen Emissionshandel für Gebäude (ETS 2, geplant ab 2027/2028) sind deutlich höhere CO₂-Preise möglich. Damit rutscht die Amortisation schnell von 15 in Richtung 10 Jahre.
+
+### 17.8 Heizungsförderung: vier Haushalte, eine Wärmepumpe
+
+Kosten 36.020 € (Gerät, Zählerschrank, Heizkörper, Abgleich), förderfähig max. 30.000 €. Sätze nach Kap. 5.3 ⚠.
+
+| Fall | Boni | Satz | Zuschuss | Eigenanteil |
+|---|---|---|---|---|
+| A: Vermieter | Grund 30 % + Effizienz 5 % | 35 % | 10.500 € | 25.520 € |
+| B: Selbstnutzer, Gasheizung raus | 30 + 20 + 5 | 55 % | **16.500 €** | 19.520 € |
+| C: wie B, zvE ≤ 40.000 € | 30 + 20 + 30 + 5 = 85 → Deckel | 70 % | **21.000 €** | 15.020 € |
+| D: wie B, aber synthetisches Kältemittel | 30 + 20 | 50 % | 15.000 € | 21.020 € |
+
+Bei 80 % Höchstsatz (dsb-Angabe 2026) stiege Fall C auf 24.000 €. Die Kosten **über 30.000 €** (hier 6.020 €) trägt der Eigentümer in jedem Fall selbst. Deshalb Umfeldmaßnahmen und Gerätepreis kritisch prüfen.
+
+### 17.9 Der iSFP und der Förderdeckel
+
+Fassade (32.400 €) und Fenster (18.200 €), zusammen 50.600 €:
+
+| Variante | Rechnung | Zuschuss |
+|---|---|---|
+| Ohne iSFP, beides im selben Jahr | min(50.600; 30.000) × 15 % | 4.500 € |
+| Ohne iSFP, auf zwei Jahre verteilt | 30.000 × 15 % + 18.200 × 15 % | 7.230 € |
+| **Mit iSFP, selbes Jahr** | min(50.600; 60.000) × 20 % | **10.120 €** |
+| iSFP-Kosten (Eigenanteil nach Zuschuss) | 1.300 € − 650 € | −650 € |
+
+→ Der iSFP bringt hier **+5.620 €** gegenüber der ungünstigsten und **+2.240 €** gegenüber der geschickt verteilten Variante ohne iSFP. Über alle vier Hüllmaßnahmen des Beispielhauses (62.920 €) beträgt die Hüllförderung mit iSFP **12.584 €**. Ohne iSFP wären es selbst bei optimaler Verteilung auf mehrere Jahre nur ca. 9.400 €.
+
+**Faustregel:** Ab ca. 15.000 € Hüllinvestition rechnet sich der iSFP fast immer. Ab 30.000 € pro Jahr ist er wegen des Deckels praktisch Pflicht.
+
+### 17.10 BAFA-Zuschuss oder Steuerbonus § 35c?
+
+Fassade 32.400 €, Selbstnutzer:
+
+| Weg | Betrag | Zeitpunkt | Bedingungen |
+|---|---|---|---|
+| BAFA ohne iSFP | 30.000 × 15 % = 4.500 € | nach Umsetzung | Antrag vorher, EEE |
+| **BAFA mit iSFP** | 32.400 × 20 % = **6.480 €** | nach Umsetzung | Antrag vorher, iSFP |
+| **§ 35c EStG** | 32.400 × 20 % = **6.480 €** | verteilt auf 3 Steuerjahre (7 % / 7 % / 6 %) | kein Antrag vorher; ausreichend Steuerlast; Fachunternehmerbescheinigung |
+
+→ Ohne iSFP ist § 35c hier **1.980 € besser**. Mit iSFP sind beide gleich hoch, der Zuschuss kommt aber schneller und hängt nicht von der Steuerlast ab. § 35c ist die Rettung, wenn der **Förderantrag vergessen** wurde. Beide Wege für dieselbe Maßnahme zu kombinieren, ist ausgeschlossen.
+
+### 17.11 Kosten der eingesparten Kilowattstunde (Priorisierung)
+
+**Formel:** (Eigenanteil − Ohnehin-Kosten) / (eingesparte kWh/a × Lebensdauer). Kalibriert, jede Maßnahme allein auf den Ist-Zustand:
+
+| Maßnahme | Eigenanteil | Einsparung kWh Gas/a | Lebensdauer | **ct je kWh** | Urteil (Gas kostet 11 ct) |
+|---|---|---|---|---|---|
+| Fassade (mit 12.000 € Ohnehin-Kosten) | 25.920 € | 6.766 | 40 J. | **5,1** | sehr wirtschaftlich |
+| Oberste Geschossdecke | 4.224 € | 1.608 | 40 J. | **6,6** | sehr wirtschaftlich |
+| Fassade (ohne Ohnehin-Kosten) | 25.920 € | 6.766 | 40 J. | **9,6** | wirtschaftlich |
+| Kellerdecke | 5.632 € | 1.328 | 35 J. | **12,1** | etwa neutral, Komfortgewinn |
+| Fenster | 14.560 € | 1.585 | 30 J. | **30,6** | energetisch unwirtschaftlich |
+
+Die Methode ist unabhängig vom Energiepreisszenario: Man vergleicht die Kosten einer **gesparten** kWh mit dem Preis einer **gekauften** kWh. Bei einer Wärmepumpe im Haus ist die gesparte kWh Wärme nur ca. 26 ct / JAZ ≈ 7–9 ct wert. Dämmung **nach** dem Wärmepumpeneinbau rechnet sich deshalb langsamer.
+
+### 17.12 Ohnehin-Kosten und dynamische Amortisation
+
+Fassadendämmung, Eigenanteil 25.920 €, Ersparnis 744 €/a im ersten Jahr:
+
+| Annahme | Amortisation |
+|---|---|
+| Statisch, ohne Ohnehin-Kosten (25.920 / 744) | 34,8 J. |
+| Dynamisch, Gas +0 %/a, Zins 0 % | 35 J. |
+| **Dynamisch, Gas +4 %/a, Zins 2 %** (Standard) | **28 J.** |
+| Dynamisch, Gas +7 %/a, Zins 2 % | 22 J. |
+| **Mit 12.000 € Ohnehin-Kosten** (Putz/Anstrich ohnehin fällig), statisch | **18,7 J.** |
+| Mit Ohnehin-Kosten, dynamisch (Standard) | **17 J.** |
+
+→ **Ohnehin-Kosten sind der größte Hebel.** Eine Fassade dämmt man, wenn sie ohnehin saniert werden muss, und ein Dach, wenn es ohnehin neu gedeckt wird. Dann halbiert sich die Amortisationszeit.
+
+### 17.13 PV-Anlage: Größe und Speicher
+
+Nach der Sanierung: Haushalt 3.500 kWh + Wärmepumpe 2.590 kWh. Wegen der Gleichzeitigkeit (Heizstrom fällt im Winter an) ist die PV-taugliche Last ≈ 4.850 kWh. Kosten: 1.500 € + 1.300 €/kWp + 600 €/kWh Speicher ⚠.
+
+| kWp | Speicher | Ertrag kWh | Eigenverbrauch | Autarkie | Wert €/a | Kosten | Amortisation (statisch) |
+|---|---|---|---|---|---|---|---|
+| 5 | – | 4.750 | 28 % | 28 % | 705 € | 8.000 € | 12,8 J. |
+| 5 | 5 kWh | 4.750 | 54 % | 53 % | 1.006 € | 11.000 € | 12,3 J. |
+| **9** | **–** | **8.550** | **20 %** | **35 %** | **1.092 €** | **13.200 €** | **13,8 J.** |
+| 9 | 5 kWh | 8.550 | 43 % | 75 %* | 1.568 € | 16.200 € | **11,5 J.** |
+| 9 | 10 kWh | 8.550 | 43 % | 75 %* | 1.568 € | 19.200 € | 14,0 J. |
+| 12 | – | 11.400 | 17 % | 39 % | 1.367 € | 17.100 € | 14,3 J. |
+
+\* Autarkie im Modell auf 75 % begrenzt (Winterlücke).
+
+**Erkenntnisse:**
+- Ein **kleiner Speicher** (ca. 1 kWh je 1.000 kWh Jahresverbrauch) kann sich lohnen. Ein **großer** Speicher verbessert die Autarkie kaum noch, kostet aber weiter.
+- Jede selbst genutzte kWh ist 26–35 ct wert, jede eingespeiste nur 7,86 ct. Die Wirtschaftlichkeit hängt am **Eigenverbrauch**, nicht an der Größe.
+- Eine größere Anlage lohnt sich mit E-Auto oder dynamischem Tarif und Energiemanagement (HEMS).
+
+### 17.14 Reihenfolge: Wärmepumpe zuerst oder Hülle zuerst?
+
+Gleiche sechs Maßnahmen, gleicher Endzustand, zwei Reihenfolgen (Betrachtung 2027–2051):
+
+| | **A: Wärmepumpe zuerst** (auto, Heizung 29 Jahre alt) | **B: Hülle zuerst**, WP 2031 |
+|---|---|---|
+| Größe Wärmepumpe | 10 kW | 6 kW |
+| Kosten Wärmepumpe | 36.020 € | 32.020 € |
+| JAZ beim Einbau / am Ende | 2,9 / 3,8 | 3,8 / 3,8 |
+| Eigenanteil gesamt | 83.056 € | 79.056 € |
+| Energiekostenersparnis über 25 Jahre | 115.165 € | 107.630 € |
+| Saldo 2051 (Ersparnis − Eigenanteil) | **+43.459 €** | +39.924 € |
+| CO₂-Einsparung über 25 Jahre | **127 t** | 115 t |
+| Endzustand | Klasse A+, 2.588 kWh Strom/a, 1.338 €/a | identisch |
+
+**Erkenntnisse:**
+- Die frühe Wärmepumpe **verdrängt früher Gas** und gewinnt über 25 Jahre trotz größerem Gerät. Ein Teil des Vorteils kommt auch daher, dass Plan A drei Jahre früher fertig ist.
+- **Aber:** Die 10-kW-Wärmepumpe ist am Ende fast doppelt so groß wie nötig (Bedarf 5,6 kW). Ohne gut modulierendes Gerät taktet sie und verschleißt schneller. Der Rechner warnt davor.
+- **Praxisregel:** Ist die alte Heizung noch intakt, lohnt Hülle zuerst (kleinere, effizientere WP, weniger Investition). Ist sie am Ende, dann zuerst die Wärmepumpe, aber modulierend auslegen und günstige Hüllmaßnahmen (Keller, oberste Decke) im selben oder nächsten Jahr nachziehen.
+
+### 17.15 CO₂-Bilanz des Beispielhauses
+
+| Zustand | Rechnung | CO₂ t/a |
+|---|---|---|
+| Heute | 24.000 kWh Gas × 0,24 + 3.500 kWh Strom × 0,38 | **7,1** |
+| Nach Wärmepumpe | 7.188 kWh × 0,38 + 3.500 × 0,38 | 4,1 |
+| Nach allen Hüllmaßnahmen | 2.588 kWh × 0,38 + 3.500 × 0,38 | 2,3 |
+| Plus PV (Netzstrom sinkt) | Netzbezug ≈ 4.450 kWh × 0,38 | **1,7** |
+
+Reduktion um **76 %**. Mit sinkendem CO₂-Faktor des Strommixes (Ausbau der Erneuerbaren) sinkt der Restwert in den kommenden Jahren automatisch weiter, beim Gaskessel nicht.
+
+### 17.16 Gesamtfahrplan Beispielhaus (Ergebnis des Rechners)
+
+| Nr | Jahr | Maßnahme | Investition | Förderung | Eigenanteil | Endenergie danach | Klasse |
+|---|---|---|---|---|---|---|---|
+| 1 | 2027 | Wärmepumpe 10 kW | 36.020 € | 16.500 € | 19.520 € | 7.188 kWh Strom | A |
+| 2 | 2028 | Fenstertausch | 18.200 € | 3.640 € | 14.560 € | 6.430 kWh | A |
+| 3 | 2028 | Fassadendämmung 16 cm | 32.400 € | 6.480 € | 25.920 € | 3.849 kWh | A+ |
+| 4 | 2029 | Oberste Geschossdecke 24 cm | 5.280 € | 1.056 € | 4.224 € | 3.173 kWh | A+ |
+| 5 | 2029 | Kellerdecke 12 cm | 7.040 € | 1.408 € | 5.632 € | 2.588 kWh | A+ |
+| 6 | 2029 | PV 9 kWp | 13.200 € | – | 13.200 € | 2.588 kWh | A+ |
+| | | **Summe** (inkl. iSFP 650 €) | **112.140 €** | **29.084 €** | **83.706 €** | | |
+
+Energiekosten sinken von **4.445 €/a auf 1.338 €/a** (inkl. Haushaltsstrom, heutige Preise). Ab **2045** liegt der Eigentümer kumuliert im Plus. Vollständiger Bericht: [rechner/berichte/efh_1956.md](rechner/berichte/efh_1956.md).
+
+---
+
+## 18. Sanierungsrechner: individuelle Fahrpläne erstellen
+
+Im Ordner [`rechner/`](rechner/) liegt ein Python-Werkzeug, das aus einer Hausbeschreibung einen vollständigen Sanierungsfahrplan als Markdown erzeugt. Details stehen in der [Anleitung](rechner/README.md).
+
+```bash
+cd rechner
+python -m sanierungsrechner beispiele/efh_1956.toml -o berichte/efh_1956.md          # Reihenfolge laut Datei
+python -m sanierungsrechner beispiele/efh_1956.toml --auto -o berichte/variante.md    # automatisch optimiert
+```
+
+### 18.1 Was der Rechner liefert
+
+1. **Ist-Analyse:** Wärmeverluste je Bauteil (Tabelle mit Anteilen), Heizwärmebedarf, Endenergie, Effizienzklasse, Heizlast, Vorlauftemperatur, CO₂, Kosten. Kalibriert auf den gemessenen Verbrauch.
+2. **Einzelbewertung:** jede Maßnahme allein mit Investition, Förderung, Ersparnis, Kosten je eingesparter kWh und Amortisation.
+3. **Fahrplan:** Reihenfolge (manuell oder automatisch nach Kap. 4 und 17.14), Jahre nach Budget, Förderung inklusive iSFP-Bonus und Jahresdeckel.
+4. **Entwicklung der Kennwerte** nach jedem Schritt (Klasse, Heizlast, Vorlauf, JAZ, CO₂, Kosten).
+5. **Detailblatt je Maßnahme** mit Technik, Förderbausteinen, § 35c-Alternative und Hinweisen (Lüftungskonzept, Fensterposition, Dampfbremse, Schall …).
+6. **Wirtschaftlichkeit über 25 Jahre** gegen „Nichts tun“, mit Teuerung und Ohnehin-Kosten.
+7. **Warnungen**, z. B. Wärmepumpe nach Abschluss überdimensioniert, PV vor Dachsanierung, Förderdeckel erreicht, U-Wert verfehlt die Förderanforderung.
+
+### 18.2 Vom Hausbesuch zum Fahrplan
+
+| Schritt | Was erfassen | Wohin in der Eingabedatei |
+|---|---|---|
+| 1. Grunddaten | Baujahr, Wohnfläche, Geschosse, Haustyp, Keller/Dach beheizt? | `[haus]` |
+| 2. Verbrauch | Gas/Öl der letzten 3 Jahre (witterungsbereinigt), Haushaltsstrom | `[verbrauch]`, `strom_haushalt_kwh` |
+| 3. Flächen | aus Plänen oder Aufmaß (Lidar-Scan) | `[flaechen]` |
+| 4. Bauteile | Aufbauten → U-Werte (sonst Typologie nach Baujahr) | `[u_werte]` |
+| 5. Heizung | Träger, Art, Baujahr, Abgleich vorhanden? | `[heizung]` |
+| 6. Vorlauf-Selbsttest | Vorlauf an kaltem Tag auf 55 °C begrenzen, reicht es? | `vorlauf_ist` |
+| 7. Haushalt | Personen, Einkommen (Bonus), Selbstnutzer, E-Auto | `[haus]` |
+| 8. Wünsche und Zwänge | ohnehin fällige Sanierungen, Budget, Startjahr | `ohnehin_kosten`, `[fahrplan]` |
+| 9. Maßnahmen | Varianten anlegen, rechnen, vergleichen | `[[massnahme]]` |
+| 10. Angebote | echte Preise eintragen, final rechnen | `kosten = …` |
+
+### 18.3 Typische Variantenvergleiche
+
+- **Reihenfolge:** `--auto` gegen `--manuell` (Kap. 17.14)
+- **Dämmstärke:** `daemmstaerke_cm = 12 / 16 / 20` (Kap. 17.1)
+- **iSFP ja/nein:** `isfp = true/false` (Kap. 17.9)
+- **Budget:** `budget_pro_jahr = 15000 / 30000`: verschiebt Maßnahmen und nutzt den Förderdeckel mehrerer Jahre
+- **Wärmepumpenquelle:** `quelle = "luft" / "sole"`
+- **Heizflächen:** `heizkoerper_faktor = 1.0 / 1.3` (Kap. 17.6)
+- **PV:** `kwp`, `speicher_kwh` (Kap. 17.13)
+- **Preisszenarien:** `[parameter.preise] gas_ct`, `[parameter.teuerung] gas` (Kap. 17.7, 17.12)
+- **Förderszenario:** `[parameter.foerderung] heizung_max_satz = 0.80`
+
+### 18.4 Grenzen
+
+Vereinfachtes Ein-Zonen-Heizperiodenverfahren. Wärmebrücken, Verschattung und Feuchte werden pauschal behandelt. JAZ und PV-Eigenverbrauch beruhen auf empirischen Näherungen. Die Förderlogik ist vereinfacht und muss aktuell gehalten werden (`parameter.py`). Der Rechner eignet sich zur **Vorbereitung, Priorisierung und Kommunikation**. Für Förderanträge sind ein iSFP und eine Heizlastberechnung durch einen Energieeffizienz-Experten nötig.
+
+---
+
 ## Weiterführend
 
 - Einzeldateien mit allen Details: [Wärmepumpe](massnahmen/waermepumpe.md) · [Photovoltaik](massnahmen/photovoltaik.md) · [Fenstertausch](massnahmen/fenstertausch.md) · [Fassadendämmung](massnahmen/fassadendaemmung.md) · [Dachdämmung](massnahmen/dachdaemmung.md) · [Kellerdeckendämmung](massnahmen/kellerdeckendaemmung.md)
 - Offizielle Stellen zur aktuellen Prüfung: BAFA (Einzelmaßnahmen Gebäudehülle, Energieberatung), KfW (Heizungsförderung 458, Effizienzhaus 261, Kredit 270), Bundesnetzagentur (Marktstammdatenregister, EEG-Vergütungssätze), dena-Energieeffizienz-Expertenliste, aktueller GEG-Text.
+- Sanierungsrechner mit Beispielen: [rechner/README.md](rechner/README.md)

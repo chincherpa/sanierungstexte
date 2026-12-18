@@ -1,0 +1,363 @@
+{
+  "haus": "EFH Baujahr 1956 (Beispiel)",
+  "kalibrierung": 0.48825577028334777,
+  "ist": {
+    "heizwaerme_kwh": 17430,
+    "endenergie_kwh": 24000,
+    "kennwert": 142.9,
+    "klasse": "E",
+    "heizlast_kw": 9.2,
+    "vorlauf": 70,
+    "co2_t": 7.09,
+    "kosten_eur": 4445
+  },
+  "schritte": [
+    {
+      "nr": 1,
+      "jahr": 2027,
+      "massnahme": "Wärmepumpe",
+      "investition": 36020.0,
+      "foerderung": 16500.0,
+      "eigenanteil": 19520.0,
+      "ersparnis_jahr1": 951.06670356526,
+      "amortisation_dynamisch": 15,
+      "nachher": {
+        "heizwaerme_kwh": 17430,
+        "endenergie_kwh": 7188,
+        "kennwert": 42.8,
+        "klasse": "A",
+        "heizlast_kw": 9.2,
+        "vorlauf": 57,
+        "co2_t": 4.06,
+        "kosten_eur": 3494
+      }
+    },
+    {
+      "nr": 2,
+      "jahr": 2028,
+      "massnahme": "Fenstertausch",
+      "investition": 18200.0,
+      "foerderung": 3640.0,
+      "eigenanteil": 14560.0,
+      "ersparnis_jahr1": 197.20761867247393,
+      "amortisation_dynamisch": null,
+      "nachher": {
+        "heizwaerme_kwh": 16131,
+        "endenergie_kwh": 6430,
+        "kennwert": 38.3,
+        "klasse": "A",
+        "heizlast_kw": 8.4,
+        "vorlauf": 55,
+        "co2_t": 3.77,
+        "kosten_eur": 3297
+      }
+    },
+    {
+      "nr": 3,
+      "jahr": 2028,
+      "massnahme": "Fassadendämmung",
+      "investition": 32400.0,
+      "foerderung": 6480.0,
+      "eigenanteil": 25920.0,
+      "ersparnis_jahr1": 670.9301042417501,
+      "amortisation_dynamisch": 21,
+      "nachher": {
+        "heizwaerme_kwh": 10189,
+        "endenergie_kwh": 3849,
+        "kennwert": 22.9,
+        "klasse": "A+",
+        "heizlast_kw": 6.1,
+        "vorlauf": 47,
+        "co2_t": 2.79,
+        "kosten_eur": 2626
+      }
+    },
+    {
+      "nr": 4,
+      "jahr": 2029,
+      "massnahme": "Dämmung oberste Geschossdecke",
+      "investition": 5280.0,
+      "foerderung": 1056.0,
+      "eigenanteil": 4224.0,
+      "ersparnis_jahr1": 175.75439400286223,
+      "amortisation_dynamisch": 24,
+      "nachher": {
+        "heizwaerme_kwh": 8273,
+        "endenergie_kwh": 3173,
+        "kennwert": 18.9,
+        "klasse": "A+",
+        "heizlast_kw": 5.4,
+        "vorlauf": 45,
+        "co2_t": 2.54,
+        "kosten_eur": 2450
+      }
+    },
+    {
+      "nr": 5,
+      "jahr": 2029,
+      "massnahme": "Kellerdeckendämmung",
+      "investition": 7040.0,
+      "foerderung": 1408.0,
+      "eigenanteil": 5632.0,
+      "ersparnis_jahr1": 152.2350047269033,
+      "amortisation_dynamisch": 37,
+      "nachher": {
+        "heizwaerme_kwh": 6454,
+        "endenergie_kwh": 2588,
+        "kennwert": 15.4,
+        "klasse": "A+",
+        "heizlast_kw": 4.8,
+        "vorlauf": 43,
+        "co2_t": 2.31,
+        "kosten_eur": 2298
+      }
+    },
+    {
+      "nr": 6,
+      "jahr": 2029,
+      "massnahme": "Photovoltaik",
+      "investition": 13200.0,
+      "foerderung": 0.0,
+      "eigenanteil": 13200.0,
+      "ersparnis_jahr1": 959.662409693475,
+      "amortisation_dynamisch": 15,
+      "nachher": {
+        "heizwaerme_kwh": 6454,
+        "endenergie_kwh": 2588,
+        "kennwert": 15.4,
+        "klasse": "A+",
+        "heizlast_kw": 4.8,
+        "vorlauf": 43,
+        "co2_t": 1.67,
+        "kosten_eur": 1338
+      }
+    }
+  ],
+  "cashflow": [
+    {
+      "jahr": 2027,
+      "kosten_ref": 4445.0,
+      "kosten_plan": 4445.0,
+      "invest": 19520.0,
+      "ohnehin": 0.0,
+      "kumuliert": -20170.0,
+      "co2_plan": 7.09
+    },
+    {
+      "jahr": 2028,
+      "kosten_ref": 4587.299999999999,
+      "kosten_plan": 3558.8119623634348,
+      "invest": 40480.0,
+      "ohnehin": 12000.0,
+      "kumuliert": -47621.51196236344,
+      "co2_plan": 4.061517894789235
+    },
+    {
+      "jahr": 2029,
+      "kosten_ref": 4734.702,
+      "kosten_plan": 2721.7777146907447,
+      "invest": 23056.0,
+      "ohnehin": 0.0,
+      "kumuliert": -68664.58767705418,
+      "co2_plan": 2.7927012228376773
+    },
+    {
+      "jahr": 2030,
+      "kosten_ref": 4887.39828,
+      "kosten_plan": 1429.6070474089686,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -65206.79644446315,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2031,
+      "kosten_ref": 5045.588575200001,
+      "kosten_plan": 1461.3223679211321,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -61622.530237184284,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2032,
+      "kosten_ref": 5209.480369488,
+      "kosten_plan": 1493.6719948435396,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -57906.72186253982,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2033,
+      "kosten_ref": 5379.289200573122,
+      "kosten_plan": 1526.668614304395,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -54054.101276271096,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2034,
+      "kosten_ref": 5555.238977227758,
+      "kosten_plan": 1560.3251661544678,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -50059.18746519781,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2035,
+      "kosten_ref": 5737.562309121215,
+      "kosten_plan": 1594.6548490415419,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -45916.28000511813,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2036,
+      "kosten_ref": 5926.500849746497,
+      "kosten_plan": 1629.6711255863572,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -41619.45028095799,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2037,
+      "kosten_ref": 6122.305652961998,
+      "kosten_plan": 1665.387727662069,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -37162.53235565806,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2038,
+      "kosten_ref": 6325.237543690633,
+      "kosten_plan": 1701.818661779295,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -32539.113473746726,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2039,
+      "kosten_ref": 6535.567503340616,
+      "kosten_plan": 1738.9782145788656,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -27742.524184984977,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2040,
+      "kosten_ref": 6753.577070534646,
+      "kosten_plan": 1776.8809584344278,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -22765.82807288476,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2041,
+      "kosten_ref": 6979.558757757644,
+      "kosten_plan": 1815.5417571671007,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -17601.811072294215,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2042,
+      "kosten_ref": 7213.816484557597,
+      "kosten_plan": 1854.975771874428,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -12242.970359611045,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2043,
+      "kosten_ref": 7456.666027959339,
+      "kosten_plan": 1895.1984668759007,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -6681.5027985276065,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2044,
+      "kosten_ref": 7708.435490777539,
+      "kosten_plan": 1936.2256157774038,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": -909.2929235274714,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2045,
+      "kosten_ref": 7969.465788542466,
+      "kosten_plan": 1978.073307656936,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": 5082.0995573580585,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2046,
+      "kosten_ref": 8240.111155780663,
+      "kosten_plan": 2020.7579533740593,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": 11301.452759764663,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2047,
+      "kosten_ref": 8520.73967242232,
+      "kosten_plan": 2602.455270204758,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": 17219.737161982222,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2048,
+      "kosten_ref": 8811.733811137852,
+      "kosten_plan": 2646.864375608853,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": 23384.60659751122,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2049,
+      "kosten_ref": 9113.491006438377,
+      "kosten_plan": 2692.16166312103,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": 29805.935940828567,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2050,
+      "kosten_ref": 9426.424246408023,
+      "kosten_plan": 2738.364896383451,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": 36493.99529085314,
+      "co2_plan": 1.6661185102140477
+    },
+    {
+      "jahr": 2051,
+      "kosten_ref": 9750.9626879707,
+      "kosten_plan": 2785.49219431112,
+      "invest": 0,
+      "ohnehin": 0,
+      "kumuliert": 43459.46578451272,
+      "co2_plan": 1.6661185102140477
+    }
+  ]
+}

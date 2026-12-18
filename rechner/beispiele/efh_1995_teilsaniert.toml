@@ -1,0 +1,48 @@
+# Beispiel 3: EFH 1995, Gas-Brennwert 2012, Hülle in ordentlichem Zustand.
+# Nur Technik: Abgleich, Wärmepumpe und PV mit Speicher (E-Auto). Manuelle Jahre.
+
+[haus]
+name = "EFH 1995, Technik-Modernisierung (Beispiel)"
+baujahr = 1995
+wohnflaeche = 160
+geschosse = 2
+haustyp = "freistehend"
+dachtyp = "ausgebaut"
+keller = "unbeheizt"
+personen = 4
+selbstnutzer = true
+zu_versteuerndes_einkommen = 85000
+strom_haushalt_kwh = 4000
+e_auto_kwh = 2500
+vorlauf_ist = 55
+
+[verbrauch]
+endenergie_kwh = 17000
+
+[heizung]
+traeger = "gas"
+art = "brennwert"
+baujahr = 2012
+
+[fahrplan]
+startjahr = 2027
+isfp = false
+reihenfolge = "manuell"
+betrachtungszeitraum = 25
+
+[[massnahme]]
+typ = "hydraulischer_abgleich"
+jahr = 2027
+
+[[massnahme]]
+typ = "pv"
+jahr = 2027
+kwp = 11
+ausrichtung = "suedwest"
+speicher_kwh = 10
+
+[[massnahme]]
+typ = "waermepumpe"
+jahr = 2029
+quelle = "luft"
+ohnehin_kosten = 9000          # neue Gas-Brennwerttherme wäre um 2030 fällig
