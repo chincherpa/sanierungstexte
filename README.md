@@ -2,6 +2,8 @@
 
 Detaillierte Aufbereitungen der Maßnahmen-Seiten der dsb Deutsche Sanierungsberatung (abgerufen am 18.12.2026).
 
+**➜ Gesamtüberblick über alle Maßnahmen: [wissensschatz.md](wissensschatz.md)**
+
 | Maßnahme | Datei | Förderung (max.) | Quelle |
 |---|---|---|---|
 | Wärmepumpe | [massnahmen/waermepumpe.md](massnahmen/waermepumpe.md) | bis 80 % (KfW) | [Link](https://www.deutsche-sanierungsberatung.de/massnahmen/waermepumpen) |
