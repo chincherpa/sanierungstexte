@@ -10,3 +10,16 @@ Detaillierte Aufbereitungen der Maßnahmen-Seiten der dsb Deutsche Sanierungsber
 | Fassadendämmung | [massnahmen/fassadendaemmung.md](massnahmen/fassadendaemmung.md) | bis 25 % (BAFA) | [Link](https://www.deutsche-sanierungsberatung.de/massnahmen/fassadendaemmung) |
 | Dachdämmung | [massnahmen/dachdaemmung.md](massnahmen/dachdaemmung.md) | bis 25 % (BAFA) | [Link](https://www.deutsche-sanierungsberatung.de/massnahmen/dachdaemmung) |
 | Kellerdeckendämmung | [massnahmen/kellerdeckendaemmung.md](massnahmen/kellerdeckendaemmung.md) | bis 25 % (BAFA) | [Link](https://www.deutsche-sanierungsberatung.de/massnahmen/kellerdeckendammung) |
+
+## Website zur Ansicht
+
+Eine kleine Vite-Seite zeigt alle Dateien aus `massnahmen/` an. **Ein Klick auf einen Absatz, Listenpunkt, eine Überschrift oder Tabellenzeile kopiert den Text in die Zwischenablage** (Tabellenzeilen tab-getrennt, d. h. direkt in Excel einfügbar; Word/Outlook übernehmen zusätzlich die Formatierung). Links lassen sich weiterhin normal anklicken, markierter Text wird nicht überschrieben.
+
+```bash
+pnpm install
+pnpm dev        # Entwicklungsserver, öffnet http://localhost:5173
+pnpm build      # statische Seite nach dist/
+pnpm preview    # gebaute Seite ansehen
+```
+
+Neue `.md`-Dateien in `massnahmen/` erscheinen automatisch in der Navigation.
