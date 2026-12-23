@@ -2,6 +2,12 @@
 
 Detaillierte Aufbereitungen der Maßnahmen-Seiten der dsb Deutsche Sanierungsberatung (abgerufen am 18.12.2026).
 
+**➜ Gesamtüberblick über alle Maßnahmen: [wissensschatz.md](wissensschatz.md)**
+
+**➜ Interaktive Webseite für Bauherren: [web/](web/README.md)**
+
+**➜ Sanierungsrechner für individuelle Fahrpläne (Python): [rechner/](rechner/README.md)**. Beispielrechnungen dazu stehen in [Kap. 17 des Wissensschatzes](wissensschatz.md#17-beispielrechnungen).
+
 | Maßnahme | Datei | Förderung (max.) | Quelle |
 |---|---|---|---|
 | Wärmepumpe | [massnahmen/waermepumpe.md](massnahmen/waermepumpe.md) | bis 80 % (KfW) | [Link](https://www.deutsche-sanierungsberatung.de/massnahmen/waermepumpen) |
