@@ -4,6 +4,8 @@ Detaillierte Aufbereitungen der Maßnahmen-Seiten der dsb Deutsche Sanierungsber
 
 **➜ Gesamtüberblick über alle Maßnahmen: [wissensschatz.md](wissensschatz.md)**
 
+**➜ Interaktive Webseite für Bauherren: [web/](web/README.md)**
+
 **➜ Sanierungsrechner für individuelle Fahrpläne (Python): [rechner/](rechner/README.md)**. Beispielrechnungen dazu stehen in [Kap. 17 des Wissensschatzes](wissensschatz.md#17-beispielrechnungen).
 
 | Maßnahme | Datei | Förderung (max.) | Quelle |

@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-900: #064e3b;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+body { @apply bg-slate-50 text-slate-800 antialiased; font-feature-settings: "tnum" 1, "cv11" 1; }
+
+input[type="number"]::-webkit-inner-spin-button { opacity: 0.4; }
+
+.card { @apply rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70; }
+.label { @apply text-xs font-semibold uppercase tracking-wide text-slate-500; }
+.input { @apply w-full rounded-lg border-0 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs ring-1 ring-slate-300 outline-none transition focus:ring-2 focus:ring-brand-500; }
+
+@keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fadein .25s ease-out; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .card { box-shadow: none; break-inside: avoid; }
+  section { break-inside: auto; }
+  .print-open details > *:not(summary) { display: block !important; }
+}
